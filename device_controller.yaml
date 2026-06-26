@@ -1,0 +1,18 @@
+device_controller:
+  module: device_controller
+  class: DeviceController
+  log: device_controller_log
+  global_dependencies:
+    - home_lib
+
+  # Where holds/off-requests are persisted so they survive an AppDaemon /
+  # container restart. Lives next to the app so it ships with the app dir.
+  state_path: /conf/apps/device_controller/state.json
+
+  # On startup, a missed off-request is only "caught up" (applied immediately)
+  # if it came due within this many seconds. Older requests are discarded so we
+  # never shut a light off for a reason that may no longer hold.
+  catchup_max_age_seconds: 1800
+
+  # HA sensor this app publishes so controller health is visible/alertable.
+  health_entity: sensor.light_controller_health
